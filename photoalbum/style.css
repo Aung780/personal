@@ -1,0 +1,366 @@
+:root {
+    --bg-color: #fff9fb;
+    --primary-color: #ffcad4; /* Soft Pink */
+    --accent-color: #f8ad9d;  /* Muted Coral */
+    --text-color: #6d597a;    /* Muted Purple-Grey */
+    --card-bg: #ffffff;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- VIDEO BACKGROUND STYLES --- */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- BACKGROUND MUSIC BUTTON STYLES --- */
+#music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--primary-color);
+    color: var(--text-color);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 202, 212, 0.5);
+    transition: all 0.3s ease;
+}
+
+#music-toggle:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* --- SWIPE HINT TOAST --- */
+.swipe-hint {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid var(--primary-color);
+    color: var(--text-color);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(255, 202, 212, 0.5);
+    white-space: nowrap;
+    animation: hintFadeOut 0.6s ease 4.5s forwards;
+}
+
+@keyframes hintFadeOut {
+    to { opacity: 0; pointer-events: none; }
+}
+
+/* --- PREMIUM GLASSMORPHISM HEADER --- */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 40px auto 20px auto;
+    max-width: 800px;
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 249, 251, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(255, 202, 212, 0.15);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 8px 0;
+    color: var(--text-color);
+}
+
+/* --- FILTER CATEGORY BUTTONS --- */
+.categories {
+    margin-top: 25px;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid var(--primary-color);
+    padding: 8px 25px;
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--text-color);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- LINE 64: DECK ARROW INDICATORS --- */
+.deck-indicators {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 350px;
+    margin: 20px auto 0 auto;
+    padding: 0 10px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.75;
+}
+
+.ind-left {
+    color: #b5838d;
+}
+
+.ind-right {
+    color: #c05c78;
+    font-weight: 600;
+}
+
+.ind-heart {
+    animation: pulseHeart 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+/* --- NEW HIGH-FIDELITY INTERACTIVE STACK CONTAINER --- */
+.photo-grid {
+    position: relative;
+    max-width: 350px;
+    height: 590px; /* Expanded vertically to match wider high-res images */
+    margin: 15px auto 100px auto;
+    z-index: 5;
+    perspective: 1000px;
+}
+
+/* --- ABSOLUTE STACK DECK LAYER RULES --- */
+.photo-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: visible;
+    box-shadow: 0 12px 24px rgba(255, 202, 212, 0.3);
+    cursor: grab;
+    will-change: transform, opacity;
+    touch-action: pan-y;
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.photo-card:active {
+    cursor: grabbing;
+}
+
+.photo-card.deck-ready {
+    opacity: 1;
+}
+
+.photo-card.is-dragging {
+    transition: none !important;
+    box-shadow: 0 20px 45px rgba(255, 202, 212, 0.45);
+}
+
+.image-container {
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+
+/* --- VERTICALLY WIDENED IMAGE COMPOSITION --- */
+.image-container img {
+    width: 100%;
+    height: 370px; /* Vertically widened from 270px for full beautiful presentation resolution */
+    object-fit: cover;
+    display: block;
+}
+
+/* --- SWIPE STAMP OVERLAYS --- */
+.swipe-stamp {
+    position: absolute;
+    top: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 6px 16px;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    z-index: 20;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.swipe-stamp.love {
+    left: 20px;
+    border: 3px solid #ffcad4;
+    color: #c05c78;
+    background: rgba(255, 202, 212, 0.35);
+    transform: rotate(-12deg);
+}
+
+.swipe-stamp.skip {
+    right: 20px;
+    border: 3px solid #b5838d;
+    color: #7a4f5a;
+    background: rgba(181, 131, 141, 0.3);
+    transform: rotate(12deg);
+}
+
+/* --- SECRET LETTER CARD --- */
+.secret-letter-card {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    border: 2px dashed var(--primary-color);
+    background: #fff0f3;
+    cursor: pointer !important;
+    touch-action: auto !important;
+    box-shadow: 0 10px 20px rgba(255, 202, 212, 0.25);
+    transform: none !important;
+}
+
+.note-area {
+    padding: 20px;
+}
+
+.date {
+    font-size: 0.8rem;
+    color: #b5838d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.note-area h3 {
+    margin: 8px 0;
+    font-size: 1.3rem;
+    color: var(--accent-color);
+}
+
+.note-area p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #8a7a8f;
+}
+
+/* --- LIGHTBOX STYLES --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(109, 89, 122, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: zoom-out;
+}
+
+.lightbox-img {
+    max-width: 85%;
+    max-height: 70vh;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    animation: zoomIn 0.3s ease;
+}
+
+.lightbox-caption {
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+/* --- RESPONSIVE MOBILE SIZING --- */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.3rem;
+    }
+    header {
+        margin: 15px;
+        padding: 25px 15px;
+    }
+    .deck-indicators {
+        max-width: 310px;
+    }
+    .photo-grid {
+        max-width: 310px;
+        height: 540px;
+    }
+    .image-container img {
+        height: 320px;
+    }
+}

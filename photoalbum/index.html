@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Princess 🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="video-background">
+        <video autoplay loop muted playsinline>
+            <source src="img/IMG_3743.MOV" type="video/mp4">
+        </video>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="img/sparkle.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <div id="swipe-hint" class="swipe-hint">
+        👈 Swipe cards left or right to browse 👉
+    </div>
+
+    <header>
+        <h1>Happy Birthday Pr Ma 💕</h1>
+        <h2>27歳のお誕生日おめでとう御座います😘</h2>
+        <h2>体に気を付けて１００0歳まで生きてね❤️</h2>
+        <h2>Mgをも今より１００0倍ぐらい愛してくれ🥰</h2>
+        
+    </header>
+
+    <div class="letter-section" style="max-width: 600px; margin: 40px auto; padding: 0 20px;">
+        <div class="photo-card secret-letter-card" id="letter-card" onclick="revealLetter()">
+            <div class="note-area" style="text-align: center; padding: 40px 20px;">
+                <span style="font-size: 3rem; display: block; margin-bottom: 10px;">✉️</span>
+                <h3>Love Letter For Chit Shwe🫣</h3>
+                <p id="letter-status">読みたいならクリックしてね😚</p>
+                <p id="secret-text"
+                    style="display: none; font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #6d597a; margin-top: 15px; text-align: left; white-space: pre-wrap; line-height: 1.6;">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mid-caption" style="text-align: center; margin: 60px auto 10px auto; padding: 0 20px; max-width: 800px;">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--accent-color); text-shadow: 1px 1px 2px rgba(255,255,255,0.8); line-height: 1.4;">
+            Lets Take A Moment To Look Back & Appreciate What We've Been Through 🚗
+        </h2>
+    </div>
+
+    <div class="deck-indicators">
+        <span class="ind-left">◀ Left to Skip</span>
+        <span class="ind-heart">❤️</span>
+        <span class="ind-right">Right to Love ▶</span>
+    </div>
+
+    <main class="photo-grid">
+
+        <div class="photo-card travel">
+            <div class="image-container">
+                <img src="img/First.JPG" alt="First">
+            </div>
+            <div class="note-area">
+                <span class="date">November 1, 2019</span>
+                <h3>Where The Miracle Begins❤️</h3>
+                <p>"mama" mg lyy ko chit lr? 🫣😛</p>
+            </div>
+        </div>
+
+        <div class="photo-card nature">
+            <div class="image-container">
+                <img src="img/1st.JPG" alt="Blooms">
+            </div>
+            <div class="note-area">
+                <h3>Golden Hour Blooms😍</h3>
+                <p>akhu achane hti daycount mhr thone ny tae photo lyy.. aynn kyite❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card travel">
+            <div class="image-container">
+                <img src="img/3rd.JPG" alt="Coffee">
+            </div>
+            <div class="note-area">
+                <h3>Coffe Dates ☕</h3>
+                <p>sakr twy amyrr gyi pyw pee 1 yout akyg 1 yout po thi lr kya dl 🥰</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/4th.JPG" alt="Chinatown">
+            </div>
+            <div class="note-area">
+                <h3>China Town ⛩️</h3>
+                <p>thel lyy ny m kgg phyit tot sate pyay lat pyout fit ag khw twrr tae shop lyy 🥰 amyrr gyi pyor pee photo twy amyrr gyi yike khae kya dl ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/5th.jpeg" alt="Beauty">
+            </div>
+            <div class="note-area">
+                <h3>Beauty & The Beast 🦁</h3>
+                <p>ywar thrr lyy ko san shay nk minn tha mee ly ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/6th.jpeg" alt="House">
+            </div>
+            <div class="note-area">
+                <h3>First Visit To Mg's House 💒</h3>
+                <p>ho hr lote srr d hr lote srr nk bl lo achane kone twr mhnn m thi lite ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/7th.jpeg" alt="Deeds">
+            </div>
+            <div class="note-area">
+                <h3>First Time Doing Good Deeds Together 🙏</h3>
+                <p>asaw gyi car see pee ahlu twrr kya tone ka pop 🥰</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/8th.JPG" alt="Korean">
+            </div>
+            <div class="note-area">
+                <h3>Korean Food Date With Family 👨‍👩‍👧‍👦</h3>
+                <p>soju thuk pee atay yee khae kya tl arr lone atutu 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/9th.jpeg" alt="Anniversary">
+            </div>
+            <div class="note-area">
+                <h3>Spending Anniversary Together ❤️</h3>
+                <p>Anniversary tine mhr ll atutu shi khae kya tl ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/10th.JPG" alt="Lake">
+            </div>
+            <div class="note-area">
+                <h3>Kantawgyi Lake Date 🐰</h3>
+                <p>first time kantawgyi htl mhr shuk lal tone ka ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/11st.jpeg" alt="Piercing">
+            </div>
+            <div class="note-area">
+                <h3>Piercing For My Baby 👂</h3>
+                <p>mg ko tine khaw twrr pee nrr phout pyy ya lo aynn wan thr tl❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/12nd.jpeg" alt="Perfection">
+            </div>
+            <div class="note-area">
+                <h3>The Real Meaning Of Perfection 🫦</h3>
+                <p>mama will always be sexy and gorgeous!! ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/13rd.JPG" alt="Playground">
+            </div>
+            <div class="note-area">
+                <h3>Baby 👼</h3>
+                <p>playground twe yin m ny naing sort ya mha kyay nett thu lyy ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/14th.jpeg" alt="Jokestar">
+            </div>
+            <div class="note-area">
+                <h3>Jokestar 🤣</h3>
+                <p>kyone yin kyone thalo ll paw thyy tr ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/15th.jpeg" alt="Birthday">
+            </div>
+            <div class="note-area">
+                <h3>Mg's Birthday</h3>
+                <p>mg birthday so ll atutu shi ny pyy lo aynn pyor ya dl ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/16th.JPG" alt="Cupids">
+            </div>
+            <div class="note-area">
+                <h3>Love Cupids 🧚‍♀️🧚</h3>
+                <p>nyg gyi doh couple ko ship pyy tone ka ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/17th.JPG" alt="Seller">
+            </div>
+            <div class="note-area">
+                <h3>All-time Best Seller 🫡</h3>
+                <p>lann shuk ny yinn nk advertise lote twrr tr lone wa respect pr 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/18th.jpg" alt="Quality">
+            </div>
+            <div class="note-area">
+                <h3>Quality Date 🥰</h3>
+                <p>first time car mgg pee twr tae date lyy... ship ll see pee thanlyin hti twr khae kya dl ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/19th.jpeg" alt="Lunch">
+            </div>
+            <div class="note-area">
+                <h3>Driving & Having Lunch TGT ❤️</h3>
+                <p>marlarxiang guo wal pee north dagon ka ny kantawgyi hti car mgg pee twr srr kya tr 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/20th.JPG" alt="Breakfast">
+            </div>
+            <div class="note-area">
+                <h3>Breakfast & Sweets 🥐</h3>
+                <p>thel lyy mandalay mhr thin tann tat pee pyn yout tot twrr srr kya tr ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/21st.jpeg" alt="Bicycle">
+            </div>
+            <div class="note-area">
+                <h3>Training 🚴‍♀️</h3>
+                <p>japan yout yin asin pyay ag lo bicycle see tutu train khae kya tr lyy pop ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/22nd.jpeg" alt="Pets">
+            </div>
+            <div class="note-area">
+                <h3>My Lovely Pets 🐶</h3>
+                <p>khwyy ly 3 kg ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/23rd.png" alt="Tiktok">
+            </div>
+            <div class="note-area">
+                <h3>First Time Tik-tok 😎</h3>
+                <p>wifiのパスワード教えて 🤣 thel ly tik-tok poe sa win pr p 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/24th.JPG" alt="Pagoda">
+            </div>
+            <div class="note-area">
+                <h3>First Time Pagoda Date 🙏</h3>
+                <p>thel lyy japan m twr khin first time nae last time pagoda atutu twr khe tone ka ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/25th.jpeg" alt="Makeup">
+            </div>
+            <div class="note-area">
+                <h3>Inner Gay 🤣</h3>
+                <p>ahla pyin pyy yin aynn pyor tr 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/26th.jpeg" alt="BeachPrep">
+            </div>
+            <div class="note-area">
+                <h3>Beach Preparation 😎</h3>
+                <p>ngwe saung twr yin wit pho so pee ta kuu ta ka myat mhan shr wal ya thyy tr 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/27th.jpg" alt="Family">
+            </div>
+            <div class="note-area">
+                <h3>Baby's Family Dinner ❤️</h3>
+                <p>thel lyy amyoe twy amyrr gyi nk twe pee yin twy tone khae ya dr pop ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/28th.jpeg" alt="Beach">
+            </div>
+            <div class="note-area">
+                <h3>Beach 😎</h3>
+                <p>ngwe saung mhr kel kya pr p 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/29th.jpeg" alt="Snorkeling">
+            </div>
+            <div class="note-area">
+                <h3>Diving & Snorkling</h3>
+                <p>yay htl mhr so pyor ny yaw 2 yout lone 🤣</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/30th.jpeg" alt="Night">
+            </div>
+            <div class="note-area">
+                <h3>The Night That Lasts Forever ❤️</h3>
+                <p>nout sone nya mhr atutu htine pee sakr twy amyrr gyi pyw khae kya ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/31st.jpeg" alt="Valentine">
+            </div>
+            <div class="note-area">
+                <h3>Valentine's Day ❤️</h3>
+                <p>japan m twr khin nout sone nae amhat ta ya aphyit sone date lyy ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/32nd.JPG" alt="Goodbye">
+            </div>
+            <div class="note-area">
+                <h3>Hardest Day Of My Life 😓</h3>
+                <p>thel lyy mg ko htrr khae p ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/34th.jpeg" alt="Transit">
+            </div>
+            <div class="note-area">
+                <h3>China Transit ❤️</h3>
+                <p>tayoke transit nya ll x m pyor buu thel nk twe ya pho yin twy khone ny lo ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/35th.JPG" alt="Reunion">
+            </div>
+            <div class="note-area">
+                <h3>Reunion ❤️</h3>
+                <p>mg yout ag lr khae ml so tae promise ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/36th.JPG" alt="Soulmate">
+            </div>
+            <div class="note-area">
+                <h3>Soulmate ❤️</h3>
+                <p>achane tine anrr mhr support pyy ny thaw achit kalyy ❤️</p>
+            </div>
+        </div>
+
+        <div class="photo-card food">
+            <div class="image-container">
+                <img src="img/37th.jpeg" alt="Promise">
+            </div>
+            <div class="note-area">
+                <h3>Life-time Promise ❤️</h3>
+                <p>aynn chit tl bl tot mha htrr m twr buu.. mg amyrr gyi kyoe srr py ml nga paw lyy ❤️</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
